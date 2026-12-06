@@ -815,16 +815,18 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     if(!FORM_ENDPOINT){thanks('<p class="ph">Preview only: not connected to email yet.</p>');return}
     var btn=f.querySelector('button[type=submit]'),done=false;
     var mail='mailto:roxy@sunnysideops.com?subject='+encodeURIComponent('New request from '+g('f-name'))+'&body='+encodeURIComponent('Name: '+g('f-name')+'\nBrand: '+g('f-brand')+'\nNeed: '+g('f-need')+'\n\n'+g('f-msg'));
-    var fail=function(why){if(done)return;done=true;clearTimeout(tm);if(btn){btn.disabled=false;btn.classList.remove('sending');btn.textContent=btn.dataset.label||'Send request'}m.innerHTML='Sorry, that did not go through'+(why?' ('+why+')':'')+'. Please try again or <a href="'+mail+'">email me directly</a>.'};
+    var fail=function(why){if(shown){done=true;late();return}if(done)return;done=true;clearTimeout(tm);clearTimeout(soft);if(btn){btn.disabled=false;btn.classList.remove('sending');btn.textContent=btn.dataset.label||'Send request'}m.innerHTML='Sorry, that did not go through'+(why?' ('+why+')':'')+'. Please try again or <a href="'+mail+'">email me directly</a>.'};
     var ctl=window.AbortController?new AbortController():null;
-    var tm=setTimeout(function(){if(ctl)ctl.abort();fail('it timed out')},15000);
+    var shown=false,tm=setTimeout(function(){if(ctl)ctl.abort();if(shown)late();else fail('it timed out')},90000);
+    var soft=setTimeout(function(){if(done)return;shown=true;thanks()},4000);
+    var late=function(){var t=f.querySelector('.thanks');if(t&&!t.querySelector('.late'))t.insertAdjacentHTML('beforeend','<p class="late">Hmm, I could not confirm your request went through. Please <a href="'+mail+'">email me directly</a> to be safe.</p>')};
     if(btn){btn.dataset.label=btn.textContent;btn.disabled=true;btn.classList.add('sending');btn.textContent='Sending...'}
     m.textContent='';
     var fd=new FormData();fd.append('_subject','New request from '+(g('f-name')||'your website'));fd.append('_template','table');fd.append('_captcha','false');fd.append('name',g('f-name'));fd.append('brand',g('f-brand'));fd.append('need',g('f-need'));fd.append('message',g('f-msg'));
     fetch(FORM_ENDPOINT,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Accept':'application/json'},body:fd})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(d){
         if(done)return;
-        if(r.ok&&d.success!=='false'&&d.success!==false){done=true;clearTimeout(tm);thanks()}else fail(d.message||'')
+        if(r.ok&&d.success!=='false'&&d.success!==false){done=true;clearTimeout(tm);clearTimeout(soft);if(!shown)thanks()}else fail(d.message||'')
       })})
       .catch(function(){fail('')});
   });
