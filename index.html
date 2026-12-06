@@ -835,6 +835,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     window.scrollTo(0,0);
     if(id==='home')countUp(document.getElementById('home'));
     if(id==='analytics')animateAnalytics();
+    if(id==='tools')animateTiles();
     var on=document.querySelector('#nav a.on');
     if(on&&window.innerWidth<=860){var n=document.getElementById('nav');n.scrollTo({left:on.offsetLeft-n.clientWidth/2+on.clientWidth/2})}
   }
