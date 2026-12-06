@@ -64,7 +64,6 @@ section{padding:32px}
 main>section:not(.active){display:none!important}
 main>section.active:not(.hero):not([data-with]):not(#contact):not(#my-work){min-height:calc(100vh - 32px)}
 .hero{min-height:56vh}
-main>section.active{animation:fadein .3s ease}
 @keyframes fadein{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .eyebrow{display:inline-block;font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tomato);margin-bottom:6px}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
@@ -338,9 +337,7 @@ main>section.active{animation:fadein .3s ease}
 .tab:active{transform:scale(.94)}
 .tab.bump{animation:bump .4s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes bump{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
-.tool-tile.pop{animation:tilePop .5s cubic-bezier(.2,.9,.3,1.25) backwards}
-@keyframes tilePop{from{opacity:0;transform:translateY(16px) scale(.8)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.tab.bump,.tool-tile.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.tab.bump{animation:none}}
 /* tools v3: grouped rows, optically even logos */
 .tool-grid{display:flex;flex-direction:column;gap:26px}
 .tool-sec[hidden]{display:none}
