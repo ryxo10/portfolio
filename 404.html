@@ -140,7 +140,8 @@ main>section.active:not(.hero):not([data-with]):not(#contact):not(#my-work){min-
 @media (hover:none){.slide.stack:hover>img.peek1,.slide.stack:hover>img.peek2{transform:none}}
 .marquee{overflow:hidden;background:rgba(255,248,235,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:2px solid var(--yolk);border-bottom:2px solid var(--yolk);border-radius:16px;padding:14px 0}
 .mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
-.marquee:hover .mq-track{animation-play-state:paused}
+@media (hover:hover){.marquee:hover .mq-track{animation-play-state:paused}}
+@media (hover:none){.marquee{pointer-events:none}}
 .mq-set{display:flex;align-items:center;flex:none}
 .mq-set span{color:var(--navy);font:800 .85rem var(--font-body);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .mq-set i{color:var(--tomato);font-style:normal;margin:0 28px;font-size:.9rem}
