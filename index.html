@@ -199,7 +199,7 @@ main>section.active:not(.hero):not([data-with]):not(#contact):not(#my-work){min-
 
 /* before / after */
 .ba-grid{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:22px;align-items:stretch}
-@media (max-width:900px){.ba-grid{grid-template-columns:1fr}.ba-thumbs{min-height:0}}
+@media (max-width:900px){.ba-grid{grid-template-columns:minmax(0,1fr)}.ba-thumbs{min-height:0}}
 .ba{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;border:1px solid var(--glass-line);user-select:none}
 .ba .layer{position:absolute;inset:0;display:grid;place-items:center;font:600 1.4rem var(--font-display)}
 .ba .before{background:linear-gradient(135deg,#9aa3b5,#6e788f);color:#fff}
@@ -389,14 +389,17 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
   main{margin:0;padding:12px 12px 100px;max-width:none}
   .top-logo{display:block!important}
   section{padding:22px}
-  .hero,.about,.contact,.ba-grid{grid-template-columns:1fr}
+  .hero,.about,.contact{grid-template-columns:1fr}
+  .ba-grid{grid-template-columns:minmax(0,1fr)}
+  .ba-thumbs{grid-template-columns:minmax(0,1fr)}
+  .ba-thumbs button{min-width:0;max-width:100%}
   .hero{padding:24px}
   .job{grid-template-columns:1fr;gap:4px}
   .an-grid{grid-template-columns:1fr 1fr}
   h2{font-size:1.6rem}
 }
-.top-logo{display:none;padding:12px 18px}
-.top-logo img{height:40px;width:auto}
+.top-logo{display:none;padding:12px 18px;text-align:center}
+.top-logo img{height:40px;width:auto;display:block;margin:0 auto}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
