@@ -671,7 +671,16 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     {name:'Yoga & Wellness',items:[5,6,7,8,9,10,11,12,13].map(function(k){return ['p','brand-a-posts',k]})}
   ];
   var pg=document.getElementById('posts'),bt=document.getElementById('brandTabs');
+  var firstBrand=true,brandTok=0;
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)');
   function showBrand(i){
+    var tok=++brandTok;
+    if(firstBrand||calm.matches||!pg.animate){firstBrand=false;renderBrand(i,false);return}
+    [].forEach.call(bt.children,function(t,k){t.setAttribute('aria-selected',k===i)});
+    var out=pg.animate([{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(14px)'}],{duration:160,easing:'ease-in',fill:'forwards'});
+    out.onfinish=function(){if(tok!==brandTok)return;out.cancel();renderBrand(i,true)};
+  }
+  function renderBrand(i,anim){
     var B=BRANDS[i];pg.innerHTML='';pg.scrollLeft=0;
     [].forEach.call(bt.children,function(t,k){t.setAttribute('aria-selected',k===i)});
     B.items.forEach(function(it){
@@ -688,6 +697,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
       }
       c.onkeydown=function(e){if(e.key==='Enter')c.onclick()};
       pg.appendChild(c);
+      if(anim)c.animate([{opacity:0,filter:'blur(16px)',transform:'scale(.97)'},{opacity:1,filter:'blur(0)',transform:'scale(1)'}],{duration:480,delay:Math.min(pg.children.length-1,8)*45,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
     });
   }
   BRANDS.forEach(function(B,i){var b=document.createElement('button');b.className='tab';b.textContent=B.name;b.onclick=function(){showBrand(i)};bt.appendChild(b)});
