@@ -916,6 +916,13 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     if(id==='contact')animateCards('#contact .info>*, #contact form>*, #kind-words .sec-head, #kind-words .quote');
     movePill(true);
   }
+  (function(){
+    var urls=[];
+    try{BRANDS[0].items.slice(0,10).forEach(function(it){urls.push(it[0]==='c'?'carousels/'+CARS[it[1]][0]+'/1.jpg':'carousels/'+it[1]+'/'+it[2]+'.jpg')})}catch(_){}
+    for(var i=1;i<=16;i++)urls.push('reels/reel-'+i+'.jpg');
+    var go=function(){urls.forEach(function(u){var im=new Image();im.src=u})};
+    if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1500);
+  })();
   var PATH={home:'/',services:'/services','my-work':'/work',analytics:'/analytics',tools:'/tools',contact:'/contact'};
   var ID={};Object.keys(PATH).forEach(function(k){ID[PATH[k]]=k});ID['/mywork']='my-work';
   var live=/(^|\.)sunnysideops\.com$/.test(location.hostname);
