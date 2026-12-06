@@ -808,10 +808,19 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     var m=document.getElementById('msg'),f=document.getElementById('form');
     var thanks=function(extra){f.innerHTML='<div class="thanks"><h3>Thanks for reaching out!</h3><p>Your request is in. I will get back to you soon.</p>'+(extra||'')+'</div>'};
     if(!FORM_ENDPOINT){thanks('<p class="ph">Preview only: not connected to email yet.</p>');return}
+    var btn=f.querySelector('button[type=submit]'),done=false;
+    var mail='mailto:roxy@sunnysideops.com?subject='+encodeURIComponent('New request from '+g('f-name'))+'&body='+encodeURIComponent('Name: '+g('f-name')+'\nBrand: '+g('f-brand')+'\nNeed: '+g('f-need')+'\n\n'+g('f-msg'));
+    var fail=function(why){if(done)return;done=true;clearTimeout(tm);if(btn)btn.disabled=false;m.innerHTML='Sorry, that did not go through'+(why?' ('+why+')':'')+'. Please try again or <a href="'+mail+'">email me directly</a>.'};
+    var ctl=window.AbortController?new AbortController():null;
+    var tm=setTimeout(function(){if(ctl)ctl.abort();fail('it timed out')},15000);
+    if(btn)btn.disabled=true;
     m.textContent='Sending...';
-    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'New request from '+(g('f-name')||'your website'),_template:'table',_captcha:'false',name:g('f-name'),brand:g('f-brand'),need:g('f-need'),message:g('f-msg')})})
-      .then(function(r){if(r.ok)thanks();else m.textContent='Something went wrong. Please email roxy@sunnysideops.com.'})
-      .catch(function(){m.textContent='Something went wrong. Please email roxy@sunnysideops.com.'});
+    fetch(FORM_ENDPOINT,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'New request from '+(g('f-name')||'your website'),_template:'table',_captcha:'false',name:g('f-name'),brand:g('f-brand'),need:g('f-need'),message:g('f-msg')})})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(d){
+        if(done)return;
+        if(r.ok&&d.success!=='false'&&d.success!==false){done=true;clearTimeout(tm);thanks()}else fail(d.message||'')
+      })})
+      .catch(function(){fail('')});
   });
 
   [].forEach.call(document.querySelectorAll('#workJump .tab'),function(b){b.onclick=function(){document.getElementById(b.dataset.to).scrollIntoView({behavior:'smooth',block:'start'})}});
