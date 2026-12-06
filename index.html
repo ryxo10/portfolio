@@ -915,8 +915,8 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     if(id==='contact')animateCards('#contact .info>*, #contact form>*, #kind-words .sec-head, #kind-words .quote');
     movePill(true);
   }
-  var PATH={home:'/',services:'/services','my-work':'/mywork',analytics:'/analytics',tools:'/tools',contact:'/contact'};
-  var ID={};Object.keys(PATH).forEach(function(k){ID[PATH[k]]=k});ID['/mywork/']='my-work';
+  var PATH={home:'/',services:'/services','my-work':'/work',analytics:'/analytics',tools:'/tools',contact:'/contact'};
+  var ID={};Object.keys(PATH).forEach(function(k){ID[PATH[k]]=k});ID['/mywork']='my-work';
   var live=/(^|\.)sunnysideops\.com$/.test(location.hostname);
   if(live)[].forEach.call(document.querySelectorAll('a[href^="#"]'),function(a){var id=a.getAttribute('href').slice(1);if(PATH[id])a.setAttribute('href',PATH[id])});
   function norm(p){p=p.replace(/\/index\.html$/,'/').replace(/\.html$/,'');if(p.length>1)p=p.replace(/\/$/,'');return p||'/'}
