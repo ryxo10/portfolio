@@ -42,16 +42,32 @@ a{color:inherit}
 .glass{background:var(--glass);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
   border:1px solid var(--glass-line);border-radius:26px;box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.8)}
 
+/* pretty scrollbars */
+*{scrollbar-width:thin;scrollbar-color:rgba(239,91,76,.55) transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:transparent;margin:6px}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(255,194,46,.9),rgba(239,91,76,.85));border-radius:999px;border:3px solid transparent;background-clip:content-box}
+*::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#FFC22E,#EF5B4C);background-clip:content-box}
+*::-webkit-scrollbar-button{display:none;width:0;height:0}
+*::-webkit-scrollbar-corner{background:transparent}
+.dd ul,.dd [role=listbox]{scrollbar-gutter:stable}
 /* sidebar */
 .side{position:fixed;left:16px;top:16px;bottom:16px;width:var(--side);padding:20px 14px;display:flex;flex-direction:column;gap:18px;z-index:10}
 .side .logo{display:block;position:relative;z-index:12;margin:-30px -33px -4px -33px;padding:0;transition:transform .25s}
 .side .logo:hover{transform:rotate(-2deg) scale(1.03)}
 .side .logo img{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 14px rgba(34,48,74,.28))}
-.nav{display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-height:0}
-.nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--ink-soft);transition:background .2s,color .2s}
+.nav{display:flex;flex-direction:column;gap:4px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;min-height:0;position:relative}
+.nav::-webkit-scrollbar{display:none}
+.nav .pill{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:linear-gradient(180deg,rgba(34,48,74,.16),rgba(34,48,74,.10));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 8px rgba(34,48,74,.10);pointer-events:none;z-index:0}
+.nav .pill{transition-property:left,top,width,height,transform,background,box-shadow,border-color;border:1.5px solid transparent;box-sizing:border-box}
+.nav .pill.go{transform:scale(1.1,1.22);background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.85);box-shadow:0 8px 22px rgba(34,48,74,.22),inset 0 0 14px rgba(255,255,255,.55);-webkit-backdrop-filter:blur(1.5px) saturate(1.9) brightness(1.08);backdrop-filter:blur(1.5px) saturate(1.9) brightness(1.08);backdrop-filter:url(#lens) saturate(1.9) brightness(1.08)}
+.nav a.on svg{animation:navpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes navpop{0%{transform:scale(.8)}100%{transform:scale(1)}}
+.nav a{position:relative;z-index:1;display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--ink-soft);transition:color .3s}
 .nav a svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.nav a:hover{background:rgba(255,255,255,.55);color:var(--ink)}
-.nav a.on{background:var(--tomato);color:#fff;box-shadow:0 6px 16px rgba(239,91,76,.35)}
+.nav a:hover{color:var(--ink)}
+.nav a.on:hover{color:var(--tomato)}
+.nav a.on{color:var(--tomato)}
 .side .cta{margin-top:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;border:0;background:var(--navy);color:var(--cream);font:700 .95rem var(--font-body);text-decoration:none;cursor:pointer}
 .btn:hover{filter:brightness(1.15)}
@@ -382,10 +398,10 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
 /* mobile: sidebar becomes bottom bar */
 @media (max-width:860px){
   :root{--side:0px}
-  .side{left:10px;right:10px;top:auto;bottom:10px;width:auto;padding:6px 4px;flex-direction:row;border-radius:22px}
+  .side{left:10px;right:10px;top:auto;bottom:10px;width:auto;padding:6px;flex-direction:row;border-radius:999px}
   .side .logo,.side .cta{display:none}
   .nav{flex-direction:row;overflow:visible;gap:0;width:100%}
-  .nav a{flex:1 1 0;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 2px;font-size:.62rem;text-align:center;white-space:nowrap}
+  .nav a{border-radius:999px;flex:1 1 0;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 2px;font-size:.62rem;text-align:center;white-space:nowrap}
   main{margin:0;padding:12px 12px 100px;max-width:none}
   .top-logo{display:block!important}
   section{padding:22px}
@@ -406,7 +422,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
 <body>
 <div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></symbol>
   <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2"/></symbol>
@@ -422,6 +438,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
 <aside class="side glass" aria-label="Main navigation">
   <a class="logo" href="#home" aria-label="Sunny Side Ops home"><img src="logo-label-navy.svg" alt="Sunny Side Ops"></a>
   <nav class="nav" id="nav">
+    <i class="pill" id="pill"></i>
     <a href="#home" class="on"><svg><use href="#i-home"/></svg>Home</a>
     <a href="#services"><svg><use href="#i-brief"/></svg>Services</a>
     <a href="#my-work"><svg><use href="#i-grid"/></svg>My work</a>
@@ -440,7 +457,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
       <div class="hi">Hi, I'm Roxy</div>
       <span class="eyebrow">Virtual assistant · social media · operations</span>
       <h1>Extra hands, <em>sunny days.</em></h1>
-      <p class="lead">I run the behind-the-scenes so your brand can show up every day. Content, scheduling, reports and the small stuff that keeps a business moving. <span class="ph">Placeholder copy</span></p>
+      <p class="lead">I run the behind-the-scenes so your brand can show up every day. Content, scheduling, reports and the small stuff that keeps a business moving.</p>
       <div class="row">
         <a class="btn" href="#my-work">See my work</a>
         <a class="btn ghost" href="https://calendar.app.google/gw4BVFcEJvB7r7f59" target="_blank" rel="noopener">Book a call</a>
@@ -456,7 +473,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
   <section id="industries" class="marquee" data-with="home" aria-label="Industries I work with"><div class="mq-track"><div class="mq-set"><span>Real Estate</span><i aria-hidden="true">✺</i><span>Yoga &amp; Wellness</span><i aria-hidden="true">✺</i><span>Dance Studios</span><i aria-hidden="true">✺</i><span>Kitchenware &amp; Home Goods</span><i aria-hidden="true">✺</i><span>Food &amp; Beverage</span><i aria-hidden="true">✺</i><span>Home Care</span><i aria-hidden="true">✺</i><span>Skincare &amp; Beauty</span><i aria-hidden="true">✺</i><span>Media &amp; Short-Form Content</span><i aria-hidden="true">✺</i></div><div class="mq-set" aria-hidden="true"><span>Real Estate</span><i aria-hidden="true">✺</i><span>Yoga &amp; Wellness</span><i aria-hidden="true">✺</i><span>Dance Studios</span><i aria-hidden="true">✺</i><span>Kitchenware &amp; Home Goods</span><i aria-hidden="true">✺</i><span>Food &amp; Beverage</span><i aria-hidden="true">✺</i><span>Home Care</span><i aria-hidden="true">✺</i><span>Skincare &amp; Beauty</span><i aria-hidden="true">✺</i><span>Media &amp; Short-Form Content</span><i aria-hidden="true">✺</i></div></div></section>
 
   <section id="home-more" class="glass" data-with="home">
-    <div class="sec-head"><div><span class="eyebrow">Take a look</span><h2>What's inside</h2></div><p>Jump straight to the work. <span class="ph">Tiles will show real previews later</span></p></div>
+    <div class="sec-head"><div><span class="eyebrow">Take a look</span><h2>What's inside</h2></div><p>Jump straight to the work.</p></div>
     <div class="tiles">
       <a class="tile" href="#my-work"><h3>My work</h3><p>Carousels, reels and AI photos.</p><span class="go">Open &rarr;</span></a>
       <a class="tile" href="#analytics"><h3>Analytics</h3><p>Growth and engagement at a glance.</p><span class="go">Open &rarr;</span></a>
@@ -499,7 +516,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
   <div class="lb" id="lb" aria-modal="true" role="dialog"><button class="lb-x" id="lbX" aria-label="Close">&times;</button><div class="lb-track" id="lbTrack"></div><div class="lb-bar"><button class="arrow" id="lbP" aria-label="Previous slide">&larr;</button><div class="lb-dots" id="lbDots"></div><button class="arrow" id="lbN" aria-label="Next slide">&rarr;</button></div></div>
 
   <section id="reels" class="glass" data-with="my-work">
-    <div class="sec-head"><div><span class="eyebrow">Reels</span><h2>Reels</h2></div><p>Short videos. <span class="ph">Placeholder reels</span></p></div>
+    <div class="sec-head"><div><span class="eyebrow">Reels</span><h2>Reels</h2></div><p>Short videos.</p></div>
     <div class="reels" id="reelGrid" tabindex="0" aria-label="Reels"></div>
     <div class="arrows"><button class="arrow" id="reelPrev" aria-label="Previous reels">&larr;</button><button class="arrow" id="reelNext" aria-label="Next reels">&rarr;</button></div>
   </section>
@@ -531,12 +548,12 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     <div id="pRE" class="an-panel">
     <h3 class="ins-title first">Month by month</h3>
     <div class="ins-grid two">
-      <div class="ins"><div class="ins-name">Sep <span class="ph">month: my guess</span></div>
+      <div class="ins"><div class="ins-name">Sep</div>
         <div class="ins-row"><b>36K</b><span>Reels and post views</span><div class="delta"><em>+24%</em> from June</div></div>
         <div class="ins-row"><b>63%</b><span>Views from non-followers</span><div class="delta"><em>+33%</em> from June</div></div>
         <div class="ins-row"><b>3.2K</b><span>Followers</span><div class="delta"><em>+12</em> from June</div></div>
       </div>
-      <div class="ins"><div class="ins-name">Oct <span class="ph">month: my guess</span></div>
+      <div class="ins"><div class="ins-name">Oct</div>
         <div class="ins-row"><b>43K</b><span>Reels and post views</span><div class="delta"><em>+42%</em> from September</div></div>
         <div class="ins-row"><b>61%</b><span>Views from non-followers</span><div class="delta"><em>+39%</em> from September</div></div>
         <div class="ins-row"><b>3.2K</b><span>Followers</span><div class="delta"><em>+20</em> from September</div></div>
@@ -544,7 +561,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     </div>
     <div class="an-two">
       <div class="chart">
-        <div class="cap"><span>Reel and post views by month</span><span class="ph">months: my guess</span></div>
+        <div class="cap"><span>Reel and post views by month</span></div>
         <svg viewBox="0 0 600 224" role="img" aria-label="Views by month: 36K, 43K, 38K"><defs><linearGradient id="g3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#EF5B4C" stop-opacity=".4"/><stop offset="1" stop-color="#EF5B4C" stop-opacity="0"/></linearGradient></defs>
           <g stroke="#22304A" stroke-opacity=".12"><line x1="40" x2="580" y1="30" y2="30"/><line x1="40" x2="580" y1="110" y2="110"/><line x1="40" x2="580" y1="190" y2="190"/></g><g font-family="Nunito" font-size="12" font-weight="700" fill="#4a5671"><text x="32" y="34" text-anchor="end">50K</text><text x="32" y="114" text-anchor="end">25K</text><text x="32" y="194" text-anchor="end">0</text><text x="120" y="212" text-anchor="middle">Sep</text><text x="300" y="212" text-anchor="middle">Oct</text><text x="480" y="212" text-anchor="middle">Nov</text></g>
           <path d="M120 74.8 L300 52.4 L480 68.4 L480 190 L120 190Z" fill="url(#g3)"/><path d="M120 74.8 L300 52.4 L480 68.4" fill="none" stroke="#EF5B4C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="74.8" r="6" fill="#FFC22E" stroke="#22304A" stroke-width="2.5"/><text x="120" y="60.8" text-anchor="middle" font-family="Fredoka" font-size="16" fill="#22304A">36K</text><circle cx="300" cy="52.4" r="6" fill="#FFC22E" stroke="#22304A" stroke-width="2.5"/><text x="300" y="38.4" text-anchor="middle" font-family="Fredoka" font-size="16" fill="#22304A">43K</text><circle cx="480" cy="68.4" r="6" fill="#FFC22E" stroke="#22304A" stroke-width="2.5"/><text x="480" y="54.4" text-anchor="middle" font-family="Fredoka" font-size="16" fill="#22304A">38K</text></svg>
@@ -572,7 +589,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     </div>
     <div class="an-two">
       <div class="chart">
-        <div class="cap"><span>Reel and post views, last month vs previous</span><span class="ph">redrawn from your chart, approximate</span></div>
+        <div class="cap"><span>Reel and post views, last month vs previous</span></div>
         <svg viewBox="0 0 600 240" role="img" aria-label="Line chart: reel and post views last month ended near 39K, previous month near 43K">
           <defs><linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#EF5B4C" stop-opacity=".4"/><stop offset="1" stop-color="#EF5B4C" stop-opacity="0"/></linearGradient></defs>
           <g stroke="#22304A" stroke-opacity=".12"><line x1="40" x2="580" y1="20" y2="20"/><line x1="40" x2="580" y1="110" y2="110"/><line x1="40" x2="580" y1="200" y2="200"/></g>
@@ -629,9 +646,8 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     <div class="info">
       <span class="eyebrow">Contact</span>
       <h2>Let's work together</h2>
-      <p>Tell me what you need and I'll reply soon. <span class="ph">Guess: reply time</span></p>
+      <p>Tell me what you need and I'll reply soon.</p>
       <p>sunnysideops.com<br>roxy@sunnysideops.com</p>
-      <p><a class="btn" href="https://calendar.app.google/gw4BVFcEJvB7r7f59" target="_blank" rel="noopener">Book a call</a></p>
       <p style="font-style:italic;color:var(--navy)">Extra hands, sunny days.</p>
     </div>
     <form id="form">
@@ -729,8 +745,9 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
   var grid=document.getElementById('reelGrid');
   var tints=['rgba(255,194,46,.45)','rgba(239,91,76,.35)','rgba(34,48,74,.25)','rgba(255,244,224,.6)'];
   (function(){
-    var REELS={1:['reels/reel-1','0:08'],2:['reels/reel-2','0:46'],3:['reels/reel-3','0:17'],4:['reels/reel-4','0:06'],5:['reels/reel-5','0:19'],6:['reels/reel-6','0:22'],7:['reels/reel-7','0:19'],8:['reels/reel-8','0:13'],9:['reels/reel-9','0:24'],10:['reels/reel-10','0:06'],11:['reels/reel-11','0:13'],12:['reels/reel-12','0:18'],13:['reels/reel-13','0:17']};
-    for(var i=1;i<=13;i++){
+    var REELS={1:['reels/reel-1','0:08'],2:['reels/reel-2','0:46'],3:['reels/reel-3','0:17'],4:['reels/reel-4','0:06'],5:['reels/reel-5','0:19'],6:['reels/reel-6','0:22'],7:['reels/reel-7','0:19'],8:['reels/reel-8','0:13'],9:['reels/reel-9','0:24'],10:['reels/reel-10','0:06'],11:['reels/reel-11','0:13'],12:['reels/reel-12','0:18'],13:['reels/reel-13','0:17'],14:['reels/reel-14','0:23'],15:['reels/reel-15','0:16'],16:['reels/reel-16','0:30']};
+    var ORD=[2,3,6,5,7,13,14,15,16,9,12,11,1,10,8];
+    for(var oi=0;oi<ORD.length;oi++){var i=ORD[oi];
       var r=document.createElement('div');r.className='reel';r.dataset.i=i;
       if(REELS[i]){
         r.innerHTML='<video src="'+REELS[i][0]+'.mp4" poster="'+REELS[i][0]+'.jpg" preload="none" playsinline loop></video><div class="play"></div><small>'+REELS[i][1]+'</small>';
@@ -741,7 +758,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
           r.onclick=function(){[].forEach.call(document.querySelectorAll('.reel video'),function(o){o.pause()});r.classList.remove('playing');openReel(REELS[r.dataset.i][0])};})(r);
         grid.appendChild(r);continue;
       }
-      r.innerHTML='<div class="ph-box" style="background:'+tints[i%4]+'">Reel '+i+'<br><span class="ph">placeholder</span></div><div class="play"></div><small>0:15</small>';
+      r.innerHTML='<div class="ph-box" style="background:'+tints[i%4]+'">Reel '+i+'<br></div><div class="play"></div><small>0:15</small>';
       grid.appendChild(r);
     }
   })();
@@ -757,7 +774,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     var real=!!b.dataset.b;
     baBox.classList.toggle('photo',real);
     layer(bEl,b.dataset.b,'Before');layer(after,b.dataset.a,'After');
-    note.innerHTML=b.dataset.n+(real?'':' <span class="ph">placeholder</span>');range.value=50;setBA();
+    note.innerHTML=b.dataset.n+(real?'':'');range.value=50;setBA();
   }
   [].forEach.call(document.querySelectorAll('#baThumbs button'),function(b){
     b.innerHTML='<img src="'+b.dataset.a+'" alt="" loading="lazy"><div class="tx"><small>'+b.textContent+'</small><span>'+b.dataset.t+'</span><em>'+(function(){var d=b.dataset.n.split(': ').slice(1).join(': ').split(', ').slice(1).join(', ');return d.charAt(0).toUpperCase()+d.slice(1)})()+'</em></div>';
@@ -783,6 +800,23 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
   [].forEach.call(document.querySelectorAll('#workJump .tab'),function(b){b.onclick=function(){document.getElementById(b.dataset.to).scrollIntoView({behavior:'smooth',block:'start'})}});
   [].forEach.call(document.querySelectorAll('#anTabs .tab'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#anTabs .tab'),function(x){x.setAttribute('aria-selected',x===b)});[].forEach.call(document.querySelectorAll('.an-panel'),function(p){p.hidden=p.id!==b.dataset.p});animateAnalytics()}});
   [].forEach.call(document.querySelectorAll('#toolTabs .tab'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#toolTabs .tab'),function(x){x.setAttribute('aria-selected',x===b)});var G=document.getElementById('toolGrid'),tk=window.toolTok=(window.toolTok||0)+1;function swap(){[].forEach.call(document.querySelectorAll('#toolGrid .tool-sec'),function(t){t.hidden=b.dataset.c!=='all'&&t.dataset.cat!==b.dataset.c});G.classList.toggle('single',b.dataset.c!=='all');animateTiles()}if(!G.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){swap()}else{var o=G.animate([{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(14px)'}],{duration:160,easing:'ease-in',fill:'forwards'});o.onfinish=function(){if(tk!==window.toolTok)return;o.cancel();swap()}}b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}});
+  function animateCards(sel){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    [].forEach.call(document.querySelectorAll(sel),function(el,k){
+      if(!el.animate)return;
+      el.animate([{opacity:0,filter:'blur(16px)',transform:'scale(.97)'},{opacity:1,filter:'blur(0)',transform:'scale(1)'}],{duration:480,delay:Math.min(k,8)*60,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+    });
+  }
+  function animateWork(){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var groups=[['#posts .slide',0],['#reelGrid .reel',260],['#ai-photos .ba, #ai-photos .ba-thumbs button, #ai-photos .ba-note',520]];
+    groups.forEach(function(g){
+      [].forEach.call(document.querySelectorAll(g[0]),function(el,k){
+        if(!el.animate)return;
+        el.animate([{opacity:0,filter:'blur(16px)',transform:'scale(.97)'},{opacity:1,filter:'blur(0)',transform:'scale(1)'}],{duration:480,delay:g[1]+Math.min(k,8)*45,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+      });
+    });
+  }
   function animateTiles(){var i=0,n=[].filter.call(document.querySelectorAll('#toolGrid .tool-tile'),function(t){return !t.closest('.tool-sec').hidden}).length,step=Math.min(40,800/Math.max(n,1));[].forEach.call(document.querySelectorAll('#toolGrid .tool-tile'),function(t){t.classList.remove('pop');if(t.closest('.tool-sec').hidden)return;void t.offsetWidth;t.style.animationDelay=(i*35)+'ms';t.classList.add('pop');if(t.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)t.animate([{opacity:0,filter:'blur(14px)'},{opacity:1,filter:'blur(0)'}],{duration:480,delay:i*step,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});i++})}
   function countUp(root){
     var els=root.querySelectorAll('.count');
@@ -826,6 +860,31 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
   }
   var links=[].slice.call(document.querySelectorAll('#nav a'));
   var secs=[].slice.call(document.querySelectorAll('main>section'));
+  var pillT,pillInit=false;
+  function box(on){return{l:on.offsetLeft,t:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight}}
+  function setBox(p,b){p.style.left=b.l+'px';p.style.top=b.t+'px';p.style.width=b.w+'px';p.style.height=b.h+'px'}
+  function movePill(anim){
+    var on=document.querySelector('#nav a.on'),p=document.getElementById('pill');if(!on||!p)return;
+    var to=box(on);clearTimeout(pillT);
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(!anim||!pillInit||reduce){p.style.transition='none';p.classList.remove('go');setBox(p,to);pillInit=true;return}
+    var from={l:parseFloat(p.style.left)||0,t:parseFloat(p.style.top)||0,w:parseFloat(p.style.width)||0,h:parseFloat(p.style.height)||0};
+    var u={l:Math.min(from.l,to.l),t:Math.min(from.t,to.t)};
+    u.w=Math.max(from.l+from.w,to.l+to.w)-u.l;u.h=Math.max(from.t+from.h,to.t+to.h)-u.t;
+    var tr=function(d,e){return ['left','top','width','height','transform','background','box-shadow','border-color'].map(function(k){return k+' '+d+'s '+e}).join(',')};
+    p.style.transition=tr(.12,'ease-out');
+    p.classList.add('go');
+    pillT=setTimeout(function(){
+      p.style.transition=tr(.2,'cubic-bezier(.4,0,.2,1)');
+      setBox(p,u);
+      pillT=setTimeout(function(){
+        p.style.transition=tr(.42,'cubic-bezier(.25,1.5,.45,1)');
+        p.classList.remove('go');setBox(p,to);
+      },170);
+    },90);
+  }
+  window.addEventListener('resize',function(){movePill(false)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){movePill(false)});
   function show(id){
     id=id||'home';
     var t=document.querySelector('main>section#'+id);if(!t)id='home';else if(t.dataset.with)id=t.dataset.with;
@@ -835,8 +894,10 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     if(id==='home')countUp(document.getElementById('home'));
     if(id==='analytics')animateAnalytics();
     if(id==='tools')animateTiles();
-    var on=document.querySelector('#nav a.on');
-    if(on&&window.innerWidth<=860){var n=document.getElementById('nav');n.scrollTo({left:on.offsetLeft-n.clientWidth/2+on.clientWidth/2})}
+    if(id==='my-work')animateWork();
+    if(id==='services')animateCards('#services .svc');
+    if(id==='contact')animateCards('#contact .info>*, #contact form>*, #kind-words .sec-head, #kind-words .quote');
+    movePill(true);
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');
