@@ -813,8 +813,8 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
   }
   var links=[].slice.call(document.querySelectorAll('#nav a'));
   var secs=[].slice.call(document.querySelectorAll('main>section'));
-  function show(){
-    var id=(location.hash||'#home').slice(1);
+  function show(id){
+    id=id||'home';
     var t=document.querySelector('main>section#'+id);if(!t)id='home';else if(t.dataset.with)id=t.dataset.with;
     secs.forEach(function(x){x.classList.toggle('active',x.id===id||x.dataset.with===id)});
     links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
@@ -824,7 +824,15 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     var on=document.querySelector('#nav a.on');
     if(on&&window.innerWidth<=860){var n=document.getElementById('nav');n.scrollTo({left:on.offsetLeft-n.clientWidth/2+on.clientWidth/2})}
   }
-  window.addEventListener('hashchange',show);show();
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a)return;
+    e.preventDefault();
+    show(a.getAttribute('href').slice(1));
+  });
+  var start=(location.hash||'#home').slice(1);
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  show(start);
 })();
 </script>
 <script>
