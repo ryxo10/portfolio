@@ -168,6 +168,8 @@ main>section.active:not(.hero):not([data-with]):not(#contact):not(#my-work){min-
 .arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--glass-line);background:rgba(255,255,255,.6);font-size:1.1rem;cursor:pointer;color:var(--navy)}
 .arrow:hover{background:var(--yolk)}
 
+.contact button.sending{background:var(--tomato);color:#fff;opacity:.78;box-shadow:0 8px 22px rgba(239,91,76,.4);cursor:wait;animation:sendpulse 1.2s ease-in-out infinite}
+@keyframes sendpulse{50%{opacity:.55}}
 .thanks{text-align:center;padding:36px 28px;background:rgba(255,255,255,.62);border:1px solid var(--glass-line);border-radius:24px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:thanksin .5s cubic-bezier(.2,.7,.2,1)}
 .thanks::before{content:'\2713';display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--yolk);color:var(--navy);font:800 1.6rem var(--font-display);box-shadow:0 8px 20px rgba(255,194,46,.45)}
 .thanks h3{font-family:var(--font-display);color:var(--navy);font-size:1.5rem;margin:0 0 8px}.thanks p{margin:6px 0;color:var(--ink-soft);font-weight:600}
@@ -813,11 +815,11 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
     if(!FORM_ENDPOINT){thanks('<p class="ph">Preview only: not connected to email yet.</p>');return}
     var btn=f.querySelector('button[type=submit]'),done=false;
     var mail='mailto:roxy@sunnysideops.com?subject='+encodeURIComponent('New request from '+g('f-name'))+'&body='+encodeURIComponent('Name: '+g('f-name')+'\nBrand: '+g('f-brand')+'\nNeed: '+g('f-need')+'\n\n'+g('f-msg'));
-    var fail=function(why){if(done)return;done=true;clearTimeout(tm);if(btn)btn.disabled=false;m.innerHTML='Sorry, that did not go through'+(why?' ('+why+')':'')+'. Please try again or <a href="'+mail+'">email me directly</a>.'};
+    var fail=function(why){if(done)return;done=true;clearTimeout(tm);if(btn){btn.disabled=false;btn.classList.remove('sending');btn.textContent=btn.dataset.label||'Send request'}m.innerHTML='Sorry, that did not go through'+(why?' ('+why+')':'')+'. Please try again or <a href="'+mail+'">email me directly</a>.'};
     var ctl=window.AbortController?new AbortController():null;
     var tm=setTimeout(function(){if(ctl)ctl.abort();fail('it timed out')},15000);
-    if(btn)btn.disabled=true;
-    m.textContent='Sending...';
+    if(btn){btn.dataset.label=btn.textContent;btn.disabled=true;btn.classList.add('sending');btn.textContent='Sending...'}
+    m.textContent='';
     var fd=new FormData();fd.append('_subject','New request from '+(g('f-name')||'your website'));fd.append('_template','table');fd.append('_captcha','false');fd.append('name',g('f-name'));fd.append('brand',g('f-brand'));fd.append('need',g('f-need'));fd.append('message',g('f-msg'));
     fetch(FORM_ENDPOINT,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Accept':'application/json'},body:fd})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(d){
