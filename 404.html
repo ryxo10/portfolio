@@ -264,8 +264,13 @@ main>section.active:not(.hero):not([data-with]):not(#contact):not(#my-work):not(
 .tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(34,48,74,.16)}
 .tile p{color:var(--ink-soft);font-size:.92rem}
 .tile .go{margin-top:auto;font-weight:800;color:var(--tomato);font-size:.9rem}
-.how-video{border-radius:22px;overflow:hidden;background:#000;box-shadow:var(--shadow);max-width:960px;margin:0 auto}
-.how-video video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.how-video{position:relative;border-radius:22px;overflow:hidden;background:#efe6d8;box-shadow:var(--shadow);border:1px solid var(--glass-line);max-width:960px;margin:0 auto;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.how-video:hover{transform:scale(1.015);box-shadow:0 18px 40px rgba(34,48,74,.28)}
+.how-video img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.how-video .play{width:68px;height:68px}
+.how-video .play:after{border-left-width:20px;border-top-width:13px;border-bottom-width:13px;margin-left:6px}
+.how-video small{position:absolute;left:12px;bottom:12px;background:rgba(255,248,235,.7);backdrop-filter:blur(8px);border-radius:12px;padding:6px 12px;font-weight:700;font-size:.85rem}
+.rm.wide video{aspect-ratio:16/9;height:auto;width:min(94vw,1100px);max-height:88vh}
 .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .svc{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:24px;background:var(--glass-strong);border:1px solid var(--glass-line);transition:transform .2s,box-shadow .2s}
 .svc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(34,48,74,.16)}
@@ -497,7 +502,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
 
   <section id="how-i-work" class="glass" data-with="services">
     <div class="sec-head"><div><span class="eyebrow">Process</span><h2>How I work</h2></div></div>
-    <div class="how-video"><video src="video/intro.mp4" poster="video/intro.jpg" controls playsinline preload="metadata" aria-label="How I work: intro video"></video></div>
+    <div class="how-video" id="howVideo" tabindex="0" role="button" aria-label="Play intro video"><img src="video/intro.jpg" alt="" width="1280" height="720"><div class="play"></div><small>0:48</small></div>
   </section>
 
   <section id="services" class="glass">
@@ -755,9 +760,10 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
   document.getElementById('reelPrev').onclick=function(){document.getElementById('reelGrid').scrollBy({left:-204,behavior:'smooth'})};
 
   var rm=document.getElementById('rm'),rmV=document.getElementById('rmV');
-  function openReel(b){rmV.src=b+'.mp4';rmV.poster=b+'.jpg';rm.classList.add('open');rmV.muted=false;var p=rmV.play();if(p&&p.catch)p.catch(function(){rmV.muted=true;rmV.play().catch(function(){})})}
+  function openReel(b,w){rm.classList.toggle('wide',!!w);rmV.src=b+'.mp4';rmV.poster=b+'.jpg';rm.classList.add('open');rmV.muted=false;var p=rmV.play();if(p&&p.catch)p.catch(function(){rmV.muted=true;rmV.play().catch(function(){})})}
   function closeReel(){rmV.pause();rm.classList.remove('open');rmV.removeAttribute('src');rmV.load()}
   document.getElementById('rmX').onclick=closeReel;
+  var hv=document.getElementById('howVideo');if(hv){hv.onclick=function(){openReel('video/intro',true)};hv.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openReel('video/intro',true)}}}
   rm.addEventListener('click',function(e){if(e.target===rm)closeReel()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&rm.classList.contains('open'))closeReel()});
   var grid=document.getElementById('reelGrid');
