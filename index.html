@@ -267,6 +267,8 @@ main>section.active:not(.hero):not([data-with]):not(#contact):not(#my-work):not(
 .how-video{position:relative;border-radius:22px;overflow:hidden;background:#efe6d8;box-shadow:var(--shadow);border:1px solid var(--glass-line);max-width:960px;margin:0 auto;cursor:pointer;transition:transform .25s,box-shadow .25s}
 .how-video:hover{transform:scale(1.015);box-shadow:0 18px 40px rgba(34,48,74,.28)}
 .how-video img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.how-video .hv-tall{display:none}
+@media (max-width:860px){.how-video{max-width:300px}.how-video .hv-wide{display:none}.how-video .hv-tall{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}}
 .how-video .play{width:68px;height:68px}
 .how-video .play:after{border-left-width:20px;border-top-width:13px;border-bottom-width:13px;margin-left:6px}
 .how-video small{position:absolute;left:12px;bottom:12px;background:rgba(255,248,235,.7);backdrop-filter:blur(8px);border-radius:12px;padding:6px 12px;font-weight:700;font-size:.85rem}
@@ -502,7 +504,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
 
   <section id="how-i-work" class="glass" data-with="services">
     <div class="sec-head"><div><span class="eyebrow">Process</span><h2>How I work</h2></div></div>
-    <div class="how-video" id="howVideo" tabindex="0" role="button" aria-label="Play intro video"><img src="video/intro.jpg" alt="" width="1280" height="720"><div class="play"></div><small>0:48</small></div>
+    <div class="how-video" id="howVideo" tabindex="0" role="button" aria-label="Play intro video"><img class="hv-wide" src="video/intro.jpg" alt="" width="1280" height="720"><img class="hv-tall" src="video/intro-v.jpg" alt="" width="540" height="960"><div class="play"></div><small>0:48</small></div>
   </section>
 
   <section id="services" class="glass">
@@ -763,7 +765,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
   function openReel(b,w){rm.classList.toggle('wide',!!w);rmV.src=b+'.mp4';rmV.poster=b+'.jpg';rm.classList.add('open');rmV.muted=false;var p=rmV.play();if(p&&p.catch)p.catch(function(){rmV.muted=true;rmV.play().catch(function(){})})}
   function closeReel(){rmV.pause();rm.classList.remove('open');rmV.removeAttribute('src');rmV.load()}
   document.getElementById('rmX').onclick=closeReel;
-  var hv=document.getElementById('howVideo');if(hv){hv.onclick=function(){openReel('video/intro',true)};hv.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openReel('video/intro',true)}}}
+  var hv=document.getElementById('howVideo');if(hv){var playIntro=function(){var t=window.matchMedia('(max-width:860px)').matches;openReel(t?'video/intro-v':'video/intro',!t)};hv.onclick=playIntro;hv.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();playIntro()}}}
   rm.addEventListener('click',function(e){if(e.target===rm)closeReel()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&rm.classList.contains('open'))closeReel()});
   var grid=document.getElementById('reelGrid');
