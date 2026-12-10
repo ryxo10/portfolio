@@ -771,8 +771,8 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
   var grid=document.getElementById('reelGrid');
   var tints=['rgba(255,194,46,.45)','rgba(239,91,76,.35)','rgba(34,48,74,.25)','rgba(255,244,224,.6)'];
   (function(){
-    var REELS={1:['reels/reel-1','0:08'],2:['reels/reel-2','0:46'],3:['reels/reel-3','0:17'],4:['reels/reel-4','0:06'],5:['reels/reel-5','0:19'],6:['reels/reel-6','0:22'],7:['reels/reel-7','0:19'],8:['reels/reel-8','0:13'],9:['reels/reel-9','0:24'],10:['reels/reel-10','0:06'],11:['reels/reel-11','0:13'],12:['reels/reel-12','0:18'],13:['reels/reel-13','0:17'],17:['reels/reel-17','0:23'],15:['reels/reel-15','0:16'],16:['reels/reel-16','0:30']};
-    var ORD=[2,3,6,5,7,13,17,15,16,9,12,11,1,10,8];
+    var REELS={1:['reels/reel-1','0:08'],2:['reels/reel-2','0:46'],3:['reels/reel-3','0:17'],4:['reels/reel-4','0:06'],5:['reels/reel-5','0:19'],6:['reels/reel-6','0:22'],7:['reels/reel-7','0:19'],8:['reels/reel-8','0:13'],9:['reels/reel-9','0:24'],10:['reels/reel-10','0:06'],11:['reels/reel-11','0:13'],12:['reels/reel-12','0:18'],13:['reels/reel-13','0:17'],17:['reels/reel-17','0:23'],18:['reels/reel-18','0:15'],15:['reels/reel-15','0:16'],16:['reels/reel-16','0:30']};
+    var ORD=[2,3,6,5,7,18,13,17,15,16,9,12,11,1,10,8];
     for(var oi=0;oi<ORD.length;oi++){var i=ORD[oi];
       var r=document.createElement('div');r.className='reel';r.dataset.i=i;
       if(REELS[i]){
@@ -951,7 +951,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.85rem;
   (function(){
     var urls=[];
     try{BRANDS[0].items.slice(0,10).forEach(function(it){urls.push(it[0]==='c'?'carousels/'+CARS[it[1]][0]+'/1.jpg':'carousels/'+it[1]+'/'+it[2]+'.jpg')})}catch(_){}
-    for(var i=1;i<=17;i++)urls.push('reels/reel-'+i+'.jpg');
+    for(var i=1;i<=18;i++)urls.push('reels/reel-'+i+'.jpg');
     var go=function(){urls.forEach(function(u){var im=new Image();im.src=u})};
     if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1500);
   })();
